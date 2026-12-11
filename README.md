@@ -1,32 +1,29 @@
-# React + TypeScript + Vite
+# Markdown Previewer Prototype (Assessment FE-058)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Author:** B Bhargav  
+**Live Prototype:** [View Live App](https://preprotons-markdown-reviewer.vercel.app)
+## 1. Project Overview
+A standalone, reusable, real-time GitHub Flavored Markdown (GFM) editor and previewer built with **React**, **TypeScript**, and **Vite**. Designed for production readiness with strict XSS sanitization, full UI state handling, accessibility support, and a responsive split-screen layout.
 
-Currently, two official plugins are available:
+## 2. Tech Stack & Libraries
+- **React 19 + TypeScript + Vite:** Component architecture, strict prop/state typing (`MarkdownPreviewerProps`), and fast bundling.
+- **`marked`:** Parses GitHub Flavored Markdown (headings, tables, code blocks, task lists, blockquotes, links).
+- **`DOMPurify`:** Sanitizes generated HTML before DOM injection to prevent Cross-Site Scripting (XSS) attacks.
+- **CSS3 Custom Properties & Grid:** Powers Light/Dark theming, responsive breakpoints, and smooth UI animations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 3. Architecture & File Structure
+- `src/components/MarkdownPreviewer.tsx` — Standalone reusable component supporting both **Controlled** (`value` + `onChange`) and **Uncontrolled** (`initialValue`) modes.
+- `src/sampleData.ts` — Synthetic datasets (Project README, Sprint Notes, and XSS Security Test payload).
+- `src/App.tsx` — Demo host rendering two independent instances of `MarkdownPreviewer`, theme toggle, and quick state-testing buttons.
+- `src/index.css` — Theme variables (`[data-theme="dark"]` / `[data-theme="light"]`), responsive Grid (`768px` breakpoint), and `prefers-reduced-motion` support.
 
-## React Compiler
+## 4. Security, Edge Cases & Accessibility
+- **XSS Protection:** Raw HTML output from `marked` is passed through `DOMPurify.sanitize()` before rendering via `dangerouslySetInnerHTML`, stripping `<script>` tags and inline handlers (e.g., `onerror`).
+- **UI States:** Handles **Error** (`role="alert"`), **Loading** (`role="status"`), and **Empty** states cleanly in priority order.
+- **Reusability Proof:** The page renders two separate `MarkdownPreviewer` instances simultaneously with isolated state and zero conflicts.
+- **Accessibility (a11y):** Linked `<label>` tags, `aria-label`, `aria-live="polite"`, `:focus-visible` keyboard outlines, and reduced-motion media queries.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 5. Run Locally
+```bash
+npm install
+npm run dev
